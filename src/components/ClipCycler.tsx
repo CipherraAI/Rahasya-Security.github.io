@@ -3,7 +3,18 @@ import { useEffect, useRef, useState } from 'react';
 export type Clip = { src: string; poster: string };
 
 /* Walkthrough clips, muted and without labels. Posters are each clip's first frame. */
-export const CLIPS: Record<'arrival' | 'passage' | 'villas' | 'rishikesh' | 'cadEdit' | 'commercial' | 'residence', Clip> = {
+export const CLIPS: Record<'arrival' | 'passage' | 'villas' | 'rishikesh' | 'cadEdit' | 'commercial' | 'residence'
+  | 'askCad' | 'drafting' | 'askBim' | 'bimBuild' | 'heroDrafting' | 'heroBim', Clip> = {
+  // The companion at work (from the studio film): a one-line request typed in the app, then the result building.
+  askCad: { src: '/work/clip-ask-cad.mp4', poster: '/work/clip-ask-cad-poster.webp' },
+  askBim: { src: '/work/clip-ask-bim.mp4', poster: '/work/clip-ask-bim-poster.webp' },
+  // Two office floors drafted layer by layer, and the BIM model built storey by storey with interiors and services.
+  // Their posters are the finished drawing and the building in X-ray, not the empty first frame.
+  drafting: { src: '/work/clip-drafting.mp4', poster: '/work/clip-drafting-poster.webp' },
+  bimBuild: { src: '/work/clip-bim-build.mp4', poster: '/work/clip-bim-build-poster.webp' },
+  // Shorter, faster cuts of the two for the home hero.
+  heroDrafting: { src: '/work/hero-drafting.mp4', poster: '/work/clip-drafting-poster.webp' },
+  heroBim: { src: '/work/hero-bim.mp4', poster: '/work/hero-bim-poster.webp' },
   // Sped-up recording of a CAD edit session (house plans), shown in the Edit stage.
   cadEdit: { src: '/work/clip-cad-walls.mp4', poster: '/work/clip-cad-walls-poster.webp' },
   arrival: { src: '/work/clip-arrival.mp4', poster: '/work/clip-arrival-poster.webp' },

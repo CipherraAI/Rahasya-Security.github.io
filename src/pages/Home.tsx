@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Link, useLocation } from 'react-router-dom';
 import EarlyAccessForm from '../components/EarlyAccessForm';
-import ClipCycler, { CLIPS } from '../components/ClipCycler';
+import ClipCycler, { CLIPS, type Clip } from '../components/ClipCycler';
+import FilmPlayer from '../components/FilmPlayer';
 import { Eyebrow, FadeUp, h2Style, leadStyle, Svg, ICONS } from '../components/ui';
 import { ACCENT, ACCENT_GRAD, BG, GREEN, LINE, MUTED, SURFACE, TEXT } from '../theme';
 
@@ -11,13 +12,14 @@ import { ACCENT, ACCENT_GRAD, BG, GREEN, LINE, MUTED, SURFACE, TEXT } from '../t
 const SECTORS = ['Luxury 5-star resorts', 'Hotels', 'Commercial spaces', 'Residences'];
 
 /* ── Hero: cycling stage showcase ────────────────────────── */
-type Stage = { key: string; label: string; caption: string; src: string; paper?: boolean; clip?: boolean; ms?: number };
+type Stage = { key: string; label: string; caption: string; src: string; paper?: boolean; clip?: Clip; ms?: number };
 const STAGES: Stage[] = [
   { key: 'bubble', label: 'Bubble diagram', caption: 'Spatial planning intent', src: '/work/bubble-diagram.webp', paper: true },
-  { key: 'cad', label: '2D CAD', caption: 'Generated floor plan', src: '/work/generated-plan.webp', paper: true },
+  { key: 'cad', label: '2D CAD', caption: 'Floor plans drafted', src: CLIPS.heroDrafting.poster, clip: CLIPS.heroDrafting, ms: 8000 },
+  { key: 'bim', label: 'BIM model', caption: 'Storeys, interiors, services', src: CLIPS.heroBim.poster, clip: CLIPS.heroBim, ms: 12000 },
   { key: 'render', label: 'Rendered 3D', caption: 'Model + render', src: '/work/mall-render.webp' },
   { key: 'enhance', label: 'Enhanced stills', caption: 'Developed visual detail', src: '/work/gallery-enhanced.webp' },
-  { key: 'walk', label: 'Walkthrough', caption: 'Narrated, any duration', src: CLIPS.arrival.poster, clip: true, ms: 8000 },
+  { key: 'walk', label: 'Walkthrough', caption: 'Narrated, any duration', src: CLIPS.arrival.poster, clip: CLIPS.arrival, ms: 8000 },
 ];
 
 function StageShowcase() {
@@ -42,7 +44,7 @@ function StageShowcase() {
           {s.clip ? (
             <motion.div key={s.key} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
               transition={{ duration: 0.5 }} style={{ position: 'absolute', inset: 0 }}>
-              <ClipCycler clips={[CLIPS.arrival]} style={{ position: 'absolute', inset: 0 }} />
+              <ClipCycler clips={[s.clip]} style={{ position: 'absolute', inset: 0 }} />
             </motion.div>
           ) : (
             <motion.img key={s.key} src={s.src} alt={`${s.label}: ${s.caption}`}
@@ -61,7 +63,7 @@ function StageShowcase() {
           <span className="hidden sm:inline" style={{ color: MUTED, fontSize: '0.75rem' }}>· {s.caption}</span>
         </div>
       </div>
-      <div className="grid grid-cols-5" style={{ borderTop: `1px solid ${LINE}` }}>
+      <div className="grid grid-cols-6" style={{ borderTop: `1px solid ${LINE}` }}>
         {STAGES.map((st, i) => (
           <button key={st.key} onClick={() => setActive(i)}
             className="relative px-1 py-3 text-center transition-colors text-[0.6rem] sm:text-[0.7rem]"
@@ -149,8 +151,8 @@ function TeamCard({ name, role, photo, bio, linkedin }: (typeof TEAM)[0]) {
 
 const WORKFLOW = [
   { id: '/showcase#plan', label: 'Bubble diagram', caption: 'Spatial planning intent', src: '/work/bubble-diagram.webp', paper: true },
-  { id: '/showcase#plan', label: '2D CAD', caption: 'Generated floor plan', src: '/work/generated-plan.webp', paper: true },
-  { id: '/showcase#render', label: 'Rendered 3D', caption: 'Model + render', src: '/work/mall-render.webp' },
+  { id: '/showcase#drawings', label: '2D CAD', caption: 'Drafted from one request', src: '/work/drafting-still.webp' },
+  { id: '/showcase#bim', label: 'BIM model', caption: 'Storeys, interiors, services', src: '/work/bim-still.webp' },
   { id: '/showcase#enhance', label: 'Enhanced stills', caption: 'Developed visual detail', src: '/work/gallery-enhanced.webp' },
   { id: '/showcase#walkthrough', label: 'Walkthrough', caption: 'Narrated, any duration', src: CLIPS.arrival.poster },
 ];
@@ -218,10 +220,11 @@ export default function Home() {
                   style={{ background: ACCENT_GRAD, boxShadow: '0 8px 28px rgba(107,143,255,0.35)' }}>
                   Get Early Access
                 </a>
-                <a href="#workflow"
-                  className="px-7 py-3.5 rounded-full font-semibold text-base text-center transition-all hover:-translate-y-0.5"
+                <a href="#film"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full font-semibold text-base text-center transition-all hover:-translate-y-0.5"
                   style={{ background: 'rgba(255,255,255,0.04)', color: TEXT, border: `1px solid ${LINE}` }}>
-                  See the Workflow
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z" /></svg>
+                  Watch the Film
                 </a>
               </div>
             </FadeUp>
@@ -248,6 +251,23 @@ export default function Home() {
         <SectorMarquee />
       </section>
 
+      {/* The film */}
+      <section className="py-20 md:py-28 relative z-10 scroll-mt-16" id="film">
+        <div className="max-w-6xl mx-auto px-6 lg:px-8">
+          <FadeUp className="text-center mb-12">
+            <Eyebrow>The film</Eyebrow>
+            <h2 className="font-bold mb-4" style={h2Style}>From a sketch to a building, in one conversation</h2>
+            <p className="max-w-2xl mx-auto" style={leadStyle}>
+              Two minutes with the companion: a bubble diagram becomes a drafted set of plans, the plans become a BIM model
+              with its interiors and services, and the model becomes renders, stills and a narrated walkthrough.
+            </p>
+          </FadeUp>
+          <FadeUp delay={0.1}>
+            <FilmPlayer />
+          </FadeUp>
+        </div>
+      </section>
+
       {/* Companion */}
       <section className="py-20 md:py-28 relative z-10" id="companion">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
@@ -255,19 +275,15 @@ export default function Home() {
             <Eyebrow>The companion</Eyebrow>
             <h2 className="font-bold mb-4" style={h2Style}>A companion for architectural work</h2>
             <p className="max-w-2xl mx-auto" style={leadStyle}>
-              Describe what you need. Work with architectural tools. Review the result.
+              Ask in one sentence. Watch the work happen in the drawing beside the chat. Review the result.
             </p>
           </FadeUp>
 
           <FadeUp delay={0.1}>
             <div className="max-w-6xl mx-auto rounded-2xl overflow-hidden"
               style={{ border: `1px solid ${LINE}`, boxShadow: '0 40px 90px rgba(0,0,0,0.5), 0 0 60px rgba(107,143,255,0.08)' }}>
-              {/* Phones get a crop without the file panel, so the chat and drawing stay legible. */}
-              <picture>
-                <source media="(max-width: 767px)" srcSet="/work/companion-interface-mobile.webp" />
-                <img src="/work/companion-interface.webp" alt="The Cipherra companion: a conversation alongside the open CAD drawing"
-                  loading="lazy" style={{ width: '100%', display: 'block' }} />
-              </picture>
+              {/* The real app: a one-line request, then both floors drafting in the editor beside the chat. */}
+              <ClipCycler clips={[CLIPS.askCad]} style={{ width: '100%', aspectRatio: '16 / 9' }} />
             </div>
           </FadeUp>
 
@@ -310,9 +326,9 @@ export default function Home() {
             </p>
           </FadeUp>
 
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
             {WORKFLOW.map((w, i) => (
-              <FadeUp key={w.label} delay={i * 0.07} className={i === WORKFLOW.length - 1 ? 'col-span-2 md:col-span-1' : ''}>
+              <FadeUp key={w.label} delay={i * 0.07}>
                 <Link to={w.id} className="group block h-full rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1.5"
                   style={{ background: BG, border: `1px solid ${LINE}` }}
                   onMouseEnter={(e) => (e.currentTarget.style.borderColor = 'rgba(107,143,255,0.6)')}

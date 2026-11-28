@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import ClipCycler, { CLIPS } from '../components/ClipCycler';
+import ClipCycler, { CLIPS, type Clip } from '../components/ClipCycler';
+import FilmPlayer from '../components/FilmPlayer';
 import { Eyebrow, FadeUp, h2Style, h3Style, leadStyle, Svg, ICONS } from '../components/ui';
 import { ACCENT, BG, GREEN, LINE, MUTED, SURFACE, TEXT } from '../theme';
 
@@ -111,6 +112,39 @@ function CompareSlider({ before, after, beforeLabel, afterLabel }: {
   );
 }
 
+/* A looping, muted clip in a framed panel. */
+function ClipFrame({ clip, paper }: { clip: Clip; paper?: boolean }) {
+  return (
+    <div className="rounded-2xl overflow-hidden" style={{
+      border: `1px solid ${LINE}`, background: paper ? '#ffffff' : BG,
+      boxShadow: '0 40px 90px rgba(0,0,0,0.5), 0 0 60px rgba(107,143,255,0.08)',
+    }}>
+      <ClipCycler clips={[clip]} style={{ width: '100%', aspectRatio: '16 / 9' }} />
+    </div>
+  );
+}
+
+/* Three or four icon cards under a stage. */
+function FeatureCards({ cards }: { cards: { icon: React.ReactNode; title: string; body: string }[] }) {
+  return (
+    <div className={'grid grid-cols-1 md:grid-cols-2 gap-5 mt-10 ' + (cards.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3')}>
+      {cards.map((c, i) => (
+        <FadeUp key={c.title} delay={i * 0.08}>
+          <div className="flex items-start gap-4 rounded-2xl p-6 h-full" style={{ background: SURFACE, border: `1px solid ${LINE}` }}>
+            <div className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style={{ color: ACCENT, background: 'rgba(107,143,255,0.12)', border: '1px solid rgba(107,143,255,0.25)' }}>
+              <Svg size={20}>{c.icon}</Svg>
+            </div>
+            <div>
+              <h4 className="font-bold mb-1.5" style={{ color: TEXT }}>{c.title}</h4>
+              <p style={{ color: MUTED, fontSize: '0.9rem', lineHeight: 1.6 }}>{c.body}</p>
+            </div>
+          </div>
+        </FadeUp>
+      ))}
+    </div>
+  );
+}
+
 /* ── Showcase stage header ───────────────────────────────── */
 function StageHeader({ tag, title, lead }: { tag: string; title: string; lead: string }) {
   return (
@@ -167,11 +201,19 @@ export default function Showcase() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <FadeUp className="text-center mb-16 md:mb-20">
           <Eyebrow>Showcase</Eyebrow>
-          <h1 className="font-bold mb-4" style={h2Style}>Real work, stage by stage</h1>
+          <h1 className="font-bold mb-4" style={h2Style}>From a sketch to a building, stage by stage</h1>
           <p className="max-w-2xl mx-auto" style={leadStyle}>
-            Every example below comes from an actual project session, shown as it was reviewed.
+            Start from a bubble diagram or a single sentence. The companion drafts the plans, builds the model,
+            and carries it through to renders and a narrated walkthrough. Every example below comes from a real session in the app.
           </p>
         </FadeUp>
+
+        {/* The whole story in one film */}
+        <div id="film" className="scroll-mt-24 mb-24 md:mb-32">
+          <FadeUp className="max-w-5xl mx-auto">
+            <FilmPlayer label="Watch the whole story" />
+          </FadeUp>
+        </div>
 
         {/* 01 Plan */}
         <div id="plan" className="scroll-mt-24 mb-24 md:mb-32">
@@ -204,11 +246,46 @@ export default function Showcase() {
           </div>
         </div>
 
+        {/* Ask, and the plans draft */}
+        <div id="draft" className="scroll-mt-24 mb-24 md:mb-32">
+          <StageHeader tag="Draft"
+            title="Ask in one sentence, and watch the plans draft"
+            lead="No forms and no commands. Type what you need the way you would brief a colleague, and the drawing builds beside the conversation." />
+          <FadeUp>
+            <div className="grid grid-cols-1 lg:grid-cols-[1.65fr_1fr] gap-8 lg:gap-12 items-center">
+              <ClipFrame clip={CLIPS.askCad} />
+              <SidePanel title="Two floors, drafted live"
+                body="One short request becomes a two-sheet CAD drawing: the ground floor first, then the floor above, each drawn layer by layer in the app's own editor."
+                items={[
+                  'Plain-language requests',
+                  'Drawn in the editor as you watch',
+                  'Every version kept, so any step can be undone',
+                  'A layered DWG, ready for your CAD tools',
+                ]} />
+            </div>
+          </FadeUp>
+        </div>
+
+        {/* The drawing set */}
+        <div id="drawings" className="scroll-mt-24 mb-24 md:mb-32">
+          <StageHeader tag="Drawings"
+            title="Plans that read like a consultant's set"
+            lead="Grids, walls and openings first, then stairs, fixtures and furniture, then the dimensions, tags and annotation that make a drawing ready to issue." />
+          <FadeUp>
+            <ClipFrame clip={CLIPS.drafting} paper />
+          </FadeUp>
+          <FeatureCards cards={[
+            { icon: ICONS.schedule, title: 'Grids and dimension chains', body: 'Gridlines with bubbles, bay and overall dimensions, and clear corridor widths on every sheet.' },
+            { icon: ICONS.layers, title: 'Furnished and tagged', body: 'Every room furnished to its use and tagged with its name, with doors, stairs and fixtures in place.' },
+            { icon: ICONS.drawing, title: 'Sections, levels and sheets', body: 'Section marks, floor levels and a title strip on each sheet, so the set reads as a set.' },
+          ]} />
+        </div>
+
         {/* 02 Edit */}
         <div id="edit" className="scroll-mt-24 mb-24 md:mb-32">
           <StageHeader tag="Edit and refine"
-            title="From a basic layout to a refined CAD drawing"
-            lead="A real drawing-edit session, developed through successive requests." />
+            title="Refine the drawing, one request at a time"
+            lead="A real drawing-edit session: a basic layout developed into a refined CAD drawing through successive requests." />
           <FadeUp>
             <div className="max-w-5xl mx-auto rounded-2xl overflow-hidden" style={{
               border: `1px solid ${LINE}`, background: '#ffffff',
@@ -219,19 +296,43 @@ export default function Showcase() {
           </FadeUp>
         </div>
 
-        {/* 03 Render */}
-        <div id="render" className="scroll-mt-24 mb-24 md:mb-32">
-          <StageHeader tag="Build and render"
-            title="From 2D CAD to a rendered 3D model"
-            lead="Build and render a reviewed model from the supported drawing set. Make the interiors look closer to your vision for the project." />
+        {/* Plans to a BIM model */}
+        <div id="model" className="scroll-mt-24 mb-24 md:mb-32">
+          <StageHeader tag="Model"
+            title="From the plans to a BIM model, in the same conversation"
+            lead="Ask for the building, and the drawn plans become a storeyed BIM model in the studio beside the chat: walls, slabs, openings, interiors and services." />
           <FadeUp>
-            <Transformation arrow="Build and render"
-              before={<Frame src="/work/mall-cad.webp" alt="Mall first-floor CAD plan" label="Mall first-floor CAD plan" paper aspect="16 / 11" />}
-              after={<Frame src="/work/mall-render.webp" alt="Aerial render of the same mall" label="Rendered model of the same mall" labelColor={GREEN} aspect="16 / 11" />} />
+            <div className="grid grid-cols-1 lg:grid-cols-[1.65fr_1fr] gap-8 lg:gap-12 items-center">
+              <ClipFrame clip={CLIPS.askBim} />
+              <SidePanel title="The drawing, built up"
+                body="The model follows the plans you approved. Each storey rises from its slab, and the finished building opens in the studio to explore, section and explode."
+                items={[
+                  'Built from your drawn plans',
+                  'Storeys, walls, openings and roof',
+                  'An open IFC model for your BIM tools',
+                  'Change it later by asking',
+                ]} />
+            </div>
           </FadeUp>
         </div>
 
-        {/* 04 Enhance */}
+        {/* The BIM model in depth */}
+        <div id="bim" className="scroll-mt-24 mb-24 md:mb-32">
+          <StageHeader tag="BIM"
+            title="Every storey, every room, every service"
+            lead="A complete multi-storey building from the companion: raised floor by floor, fitted out room by room, with its building services laid out through the structure." />
+          <FadeUp>
+            <ClipFrame clip={CLIPS.bimBuild} />
+          </FadeUp>
+          <FeatureCards cards={[
+            { icon: ICONS.layers, title: 'Storey by storey', body: 'Each floor is built from its plan and stacked at its true level, up to the roof.' },
+            { icon: ICONS.drawing, title: 'Interiors in place', body: 'Desks, seating, shelving, counters and fixtures, placed in each room according to its use.' },
+            { icon: ICONS.review, title: 'Services in X-ray', body: 'Ghost the building to review the plumbing, air conditioning and electrical runs before anything is built.' },
+            { icon: ICONS.check, title: 'Exploded for review', body: 'Pull the storeys apart to read every floor of the building at once.' },
+          ]} />
+        </div>
+
+        {/* 03 Enhance */}
         <div id="enhance" className="scroll-mt-24 mb-24 md:mb-32">
           <StageHeader tag="Enhance"
             title="From a render to an enhanced image"
@@ -252,7 +353,7 @@ export default function Showcase() {
           </FadeUp>
         </div>
 
-        {/* 05 Walkthrough */}
+        {/* 04 Walkthrough */}
         <div id="walkthrough" className="scroll-mt-24">
           <StageHeader tag="Walkthrough"
             title="From still images to a narrated walkthrough"
