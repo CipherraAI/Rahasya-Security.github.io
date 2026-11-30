@@ -142,7 +142,7 @@ export default function Pricing() {
           <FadeUp>
             <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-8 lg:gap-12 items-center">
               <div>
-                <Eyebrow>An Architect’s Companion</Eyebrow>
+                <Eyebrow>The AI Production Team for Architects</Eyebrow>
                 <h1 className="font-extrabold mb-5 tracking-tight" style={{ color: TEXT, fontSize: 'clamp(2.4rem, 5vw, 3.8rem)', lineHeight: 1.05 }}>
                   Plans & <span className="gradient-text">Pricing</span>
                 </h1>

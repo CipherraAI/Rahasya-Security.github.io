@@ -208,8 +208,8 @@ export default function Home() {
             <FadeUp>
               <h1 className="font-extrabold mb-6 tracking-tight"
                 style={{ color: TEXT, fontSize: 'clamp(2.5rem, 5.2vw, 4.1rem)', lineHeight: 1.05 }}>
-                An Architect’s{' '}
-                <span className="gradient-text">Companion</span>
+                The AI Production Team{' '}
+                <span className="gradient-text">for Architects</span>
               </h1>
               <p className="sm:mb-9" style={{ color: MUTED, fontSize: '1.15rem', lineHeight: 1.7, maxWidth: 540 }}>
                 Cipherra is your companion for drawing, visualization, and walkthroughs. Describe what you need in architectural language, let it work with your drawings, and review every result before it moves forward.
@@ -258,7 +258,7 @@ export default function Home() {
             <Eyebrow>The film</Eyebrow>
             <h2 className="font-bold mb-4" style={h2Style}>From a sketch to a building, in one conversation</h2>
             <p className="max-w-2xl mx-auto" style={leadStyle}>
-              Two minutes with the companion: a bubble diagram becomes a drafted set of plans, the plans become a BIM model
+              Three minutes with the companion: a bubble diagram becomes a drafted set of plans, the plans become a BIM model
               with its interiors and services, and the model becomes renders, stills and a narrated walkthrough.
             </p>
           </FadeUp>

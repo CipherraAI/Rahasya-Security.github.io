@@ -12,6 +12,8 @@ declare global {
 const ACCENT = '#6b8fff';
 const LINE = '#263957';
 const NAV_TEXT = 'rgba(244,247,255,0.70)';
+// The studio app itself: where architects sign in and work.
+const STUDIO_URL = 'https://studio.cipherra.ai';
 const NAV = [
   { href: '#companion', label: 'Companion' },
   { href: '#workflow', label: 'Workflow' },
@@ -144,7 +146,7 @@ export default function Layout() {
                 <img src="/Cipherra_logo.jpeg" alt="Cipherra" className="logo-img" />
               </span>
             </Link>
-            <ul className="hidden md:flex items-center gap-8 list-none">
+            <ul className="hidden lg:flex items-center gap-6 xl:gap-8 list-none whitespace-nowrap">
               {NAV.map((n) => (
                 <li key={n.href}>
                   <a
@@ -160,9 +162,21 @@ export default function Layout() {
               ))}
               <li>
                 <a
+                  href={STUDIO_URL}
+                  className="inline-flex items-center gap-1.5 px-4 lg:px-5 py-2 rounded-full text-sm font-semibold transition-all"
+                  style={{ color: '#ffffff', border: `1px solid ${LINE}`, background: 'rgba(255,255,255,0.04)' }}
+                  onMouseEnter={(e) => { e.currentTarget.style.borderColor = ACCENT; e.currentTarget.style.transform = 'translateY(-1px)'; }}
+                  onMouseLeave={(e) => { e.currentTarget.style.borderColor = LINE; e.currentTarget.style.transform = 'translateY(0)'; }}
+                >
+                  Open Studio
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
+                </a>
+              </li>
+              <li>
+                <a
                   href="#contact"
                   onClick={(e) => handleNavClick(e, '#contact')}
-                  className="ml-2 px-5 py-2 rounded-full text-sm font-semibold transition-all"
+                  className="lg:ml-2 px-4 lg:px-5 py-2 rounded-full text-sm font-semibold transition-all"
                   style={{
                     background: 'linear-gradient(135deg, #3b6fff 0%, #6b8fff 100%)',
                     color: '#ffffff',
@@ -183,7 +197,7 @@ export default function Layout() {
             </ul>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2"
+              className="lg:hidden p-2"
               aria-label="Toggle menu"
               style={{ color: 'rgba(244,247,255,0.85)' }}
             >
@@ -194,7 +208,7 @@ export default function Layout() {
           </nav>
         </div>
         <div
-          className={`${mobileMenuOpen ? '' : 'hidden'} md:hidden`}
+          className={`${mobileMenuOpen ? '' : 'hidden'} lg:hidden`}
           style={{ background: 'rgba(9, 15, 37, 0.98)', borderTop: `1px solid ${LINE}` }}
         >
           <div className="max-w-7xl mx-auto px-6 py-4 space-y-3">
@@ -202,6 +216,13 @@ export default function Layout() {
               <a key={n.href} href={n.href} onClick={(e) => handleNavClick(e, n.href)}
                 style={{ color: NAV_TEXT, display: 'block', padding: '8px 0' }}>{n.label}</a>
             ))}
+            <a
+              href={STUDIO_URL}
+              className="block px-6 py-2.5 text-center rounded-full font-semibold"
+              style={{ color: '#ffffff', border: `1px solid ${LINE}` }}
+            >
+              Open Studio
+            </a>
             <a
               href="#contact"
               onClick={(e) => handleNavClick(e, '#contact')}

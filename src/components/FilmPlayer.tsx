@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { BG, LINE, TEXT } from '../theme';
 
 /* The studio film: a poster with a play button. Nothing downloads until it is played, then it plays with sound. */
-export const FILM = { src: '/work/film-studio.mp4', poster: '/work/film-studio-poster.webp', length: '2:09' };
+export const FILM = { src: '/work/film-studio.mp4', poster: '/work/film-studio-poster.webp', length: '3:10' };
 
 export default function FilmPlayer({ label = 'Watch the film' }: { label?: string }) {
   const [playing, setPlaying] = useState(false);
