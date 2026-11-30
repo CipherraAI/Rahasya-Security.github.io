@@ -14,12 +14,13 @@ const SECTORS = ['Luxury 5-star resorts', 'Hotels', 'Commercial spaces', 'Reside
 /* ── Hero: cycling stage showcase ────────────────────────── */
 type Stage = { key: string; label: string; caption: string; src: string; paper?: boolean; clip?: Clip; ms?: number };
 const STAGES: Stage[] = [
-  { key: 'bubble', label: 'Bubble diagram', caption: 'Spatial planning intent', src: '/work/bubble-diagram.webp', paper: true },
+  { key: 'bubble', label: 'Bubble diagram', caption: 'Spatial planning intent', src: '/work/bubble-office.webp', paper: true },
   { key: 'cad', label: '2D CAD', caption: 'Floor plans drafted', src: CLIPS.heroDrafting.poster, clip: CLIPS.heroDrafting, ms: 8000 },
-  { key: 'bim', label: 'BIM model', caption: 'Storeys, interiors, services', src: CLIPS.heroBim.poster, clip: CLIPS.heroBim, ms: 12000 },
-  { key: 'render', label: 'Rendered 3D', caption: 'Model + render', src: '/work/mall-render.webp' },
+  { key: 'bim', label: 'BIM model', caption: 'Storeys and interiors', src: CLIPS.heroBim.poster, clip: CLIPS.heroBim, ms: 12000 },
+  { key: 'services', label: 'Services', caption: 'Plumbing, HVAC and electrical', src: '/work/bim-services.webp' },
+  { key: 'render', label: 'Rendered 3D', caption: 'Rendered from the model', src: '/work/render-conference.webp' },
   { key: 'enhance', label: 'Enhanced stills', caption: 'Developed visual detail', src: '/work/gallery-enhanced.webp' },
-  { key: 'walk', label: 'Walkthrough', caption: 'Narrated, any duration', src: CLIPS.arrival.poster, clip: CLIPS.arrival, ms: 8000 },
+  { key: 'walk', label: 'Walk\u00ADthrough', caption: 'Narrated, any duration', src: CLIPS.arrival.poster, clip: CLIPS.arrival, ms: 8000 },
 ];
 
 function StageShowcase() {
@@ -63,7 +64,7 @@ function StageShowcase() {
           <span className="hidden sm:inline" style={{ color: MUTED, fontSize: '0.75rem' }}>· {s.caption}</span>
         </div>
       </div>
-      <div className="grid grid-cols-6" style={{ borderTop: `1px solid ${LINE}` }}>
+      <div className="grid grid-cols-7" style={{ borderTop: `1px solid ${LINE}` }}>
         {STAGES.map((st, i) => (
           <button key={st.key} onClick={() => setActive(i)}
             className="relative px-1 py-3 text-center transition-colors text-[0.6rem] sm:text-[0.7rem]"
@@ -150,9 +151,12 @@ function TeamCard({ name, role, photo, bio, linkedin }: (typeof TEAM)[0]) {
 }
 
 const WORKFLOW = [
-  { id: '/showcase#plan', label: 'Bubble diagram', caption: 'Spatial planning intent', src: '/work/bubble-diagram.webp', paper: true },
+  { id: '/showcase#plan', label: 'Bubble diagram', caption: 'Spatial planning intent', src: '/work/bubble-office.webp', paper: true },
   { id: '/showcase#drawings', label: '2D CAD', caption: 'Drafted from one request', src: '/work/drafting-still.webp' },
-  { id: '/showcase#bim', label: 'BIM model', caption: 'Storeys, interiors, services', src: '/work/bim-still.webp' },
+  { id: '/showcase#bim', label: 'BIM model', caption: 'Storeys and interiors', src: '/work/bim-interiors.webp' },
+  { id: '/showcase#bim', label: 'Services', caption: 'Plumbing, HVAC and electrical', src: '/work/bim-services.webp' },
+  { id: '/showcase#sections', label: 'Sections and elevations', caption: 'Drawn from the model', src: '/work/section-stair.webp', paper: true },
+  { id: '/showcase#enhance', label: 'Rendered 3D', caption: 'Rendered from the model', src: '/work/render-conference.webp' },
   { id: '/showcase#enhance', label: 'Enhanced stills', caption: 'Developed visual detail', src: '/work/gallery-enhanced.webp' },
   { id: '/showcase#walkthrough', label: 'Walkthrough', caption: 'Narrated, any duration', src: CLIPS.arrival.poster },
 ];
@@ -259,7 +263,7 @@ export default function Home() {
             <h2 className="font-bold mb-4" style={h2Style}>From a sketch to a building, in one conversation</h2>
             <p className="max-w-2xl mx-auto" style={leadStyle}>
               Three minutes with the companion: a bubble diagram becomes a drafted set of plans, the plans become a BIM model
-              with its interiors and services, and the model becomes renders, stills and a narrated walkthrough.
+              with its interiors and services, sections and elevations are drawn from it, and the model becomes renders, stills and a narrated walkthrough.
             </p>
           </FadeUp>
           <FadeUp delay={0.1}>
@@ -326,7 +330,7 @@ export default function Home() {
             </p>
           </FadeUp>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {WORKFLOW.map((w, i) => (
               <FadeUp key={w.label} delay={i * 0.07}>
                 <Link to={w.id} className="group block h-full rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1.5"

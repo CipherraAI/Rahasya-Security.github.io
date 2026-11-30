@@ -203,8 +203,8 @@ export default function Showcase() {
           <Eyebrow>Showcase</Eyebrow>
           <h1 className="font-bold mb-4" style={h2Style}>From a sketch to a building, stage by stage</h1>
           <p className="max-w-2xl mx-auto" style={leadStyle}>
-            Start from a bubble diagram or a single sentence. The companion drafts the plans, builds the model,
-            and carries it through to renders and a narrated walkthrough. Every example below comes from a real session in the app.
+            Start from a bubble diagram or a single sentence. The companion drafts the plans, builds the model with its services,
+            draws its sections and elevations, and carries it through to renders and a narrated walkthrough. Every example below comes from a real session in the app.
           </p>
         </FadeUp>
 
@@ -222,8 +222,8 @@ export default function Showcase() {
             lead="Turn labeled spatial intent and requirements into supported plan geometry, then review allocation and circulation before continuing in CAD." />
           <FadeUp>
             <Transformation arrow="Generate CAD"
-              before={<Frame src="/work/bubble-diagram.webp" alt="Hand-sketched bubble diagram for a two-gallery mall: atrium plaza, showrooms, shops, corridors and cores" label="Bubble diagram" aspect="1 / 1" />}
-              after={<Frame src="/work/generated-plan.webp" alt="Generated retail floor plan in CAD" label="Generated CAD plan" labelColor={GREEN} paper aspect="1 / 1" />} />
+              before={<Frame src="/work/bubble-office.webp" alt="Hand-sketched bubble diagram for an office floor: studios, meeting rooms, workspaces, support, toilets and cores on either side of a central corridor" label="Bubble diagram" aspect="2 / 1" fit="contain" />}
+              after={<Frame src="/work/cad-first-floor.webp" alt="The generated first floor plan in CAD: furnished meeting rooms, open workspaces, toilets, stairs and lifts along a central corridor, with grids and dimensions" label="Generated CAD plan" labelColor={GREEN} aspect="2 / 1" fit="contain" />} />
           </FadeUp>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-10">
             {[
@@ -329,6 +329,25 @@ export default function Showcase() {
             { icon: ICONS.drawing, title: 'Interiors in place', body: 'Desks, seating, shelving, counters and fixtures, placed in each room according to its use.' },
             { icon: ICONS.review, title: 'Services in X-ray', body: 'Ghost the building to review the plumbing, air conditioning and electrical runs before anything is built.' },
             { icon: ICONS.check, title: 'Exploded for review', body: 'Pull the storeys apart to read every floor of the building at once.' },
+          ]} />
+        </div>
+
+        {/* Sections and elevations from the model */}
+        <div id="sections" className="scroll-mt-24 mb-24 md:mb-32">
+          <StageHeader tag="Sections and elevations"
+            title="Sections and elevations, drawn from the model"
+            lead="Slide a section cut through the building in the studio, or pick any face of it, and the drawing is drafted to standard from the model itself." />
+          <FadeUp>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Frame src="/work/section-stair.webp" alt="Section A-A through the seven-storey office, cutting the stair core: every flight, landing and slab cut and hatched, with grids, levels and room names" label="Section A-A, through the stair" paper aspect="5 / 4" />
+              <Frame src="/work/elevation-south.webp" alt="South elevation of the seven-storey office: the facade with its louvres, grids, floor levels and dimensions" label="South elevation" labelColor={GREEN} paper aspect="5 / 4" />
+            </div>
+          </FadeUp>
+          <FeatureCards cards={[
+            { icon: ICONS.layers, title: 'Cut anywhere', body: 'Slide the cut through the model and draw the section where you stop it, looking any way you choose.' },
+            { icon: ICONS.drawing, title: 'Hatched by material', body: 'Walls, slabs and stair flights are cut and hatched; everything beyond the cut is drawn in elevation.' },
+            { icon: ICONS.schedule, title: 'Grids, levels and dimensions', body: 'Grid bubbles, floor levels, dimension chains and room names on every drawing.' },
+            { icon: ICONS.check, title: 'Saved as a DWG', body: 'Save a drawing to the project as a DWG on its sheet, with the title block.' },
           ]} />
         </div>
 
