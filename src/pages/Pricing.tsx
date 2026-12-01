@@ -14,11 +14,11 @@ const MAILTO = 'mailto:contact@cipherra.ai?subject=' + encodeURIComponent('Proje
 
 type Plan = { id: string; name: string; price: number; was: number; blurb: string; work: string; requests: number; images: string; featured?: boolean };
 const PLANS: Plan[] = [
-  { id: 'starter', name: 'Starter', price: 2500, was: 3000, blurb: 'For trying Cipherra on a live project.',
+  { id: 'starter', name: 'Starter', price: 2500, was: 3000, blurb: 'Try Cipherra on a live project.',
     work: '1–2 projects a month', requests: 30, images: '5 photoreal images' },
-  { id: 'studio', name: 'Studio', price: 10000, was: 15000, blurb: 'Moderate use: a steady stream of projects, with drawings and models moving every week.',
+  { id: 'studio', name: 'Studio', price: 10000, was: 15000, blurb: 'Steady work, week after week.',
     work: '5–10 projects a month', requests: 170, images: '100 photoreal images', featured: true },
-  { id: 'practice', name: 'Professional', price: 15000, was: 30000, blurb: 'Heavy use: many projects on the boards at once, worked on every day.',
+  { id: 'practice', name: 'Professional', price: 15000, was: 30000, blurb: 'Built for heavy, everyday use.',
     work: '8–20 projects a month', requests: 260, images: 'Unlimited photoreal images' },
 ];
 const TOPUPS = [
