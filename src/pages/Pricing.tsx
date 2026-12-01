@@ -15,18 +15,18 @@ const MAILTO = 'mailto:contact@cipherra.ai?subject=' + encodeURIComponent('Proje
 type Plan = { id: string; name: string; price: number; was: number; blurb: string; work: string; requests: number; images: string; featured?: boolean };
 const PLANS: Plan[] = [
   { id: 'starter', name: 'Starter', price: 2500, was: 3000, blurb: 'For trying Cipherra on a live project.',
-    work: 'About one office project a month', requests: 30, images: '5 photoreal images' },
-  { id: 'studio', name: 'Studio', price: 10000, was: 15000, blurb: 'For a practice drawing and modelling every week.',
-    work: 'About five office projects a month', requests: 170, images: '100 photoreal images', featured: true },
-  { id: 'practice', name: 'Practice', price: 15000, was: 30000, blurb: 'For a team that renders as it designs.',
-    work: 'About eight office projects a month', requests: 260, images: 'Unlimited photoreal images' },
+    work: '1–2 projects a month', requests: 30, images: '5 photoreal images' },
+  { id: 'studio', name: 'Studio', price: 10000, was: 15000, blurb: 'Moderate use: a steady stream of projects, with drawings and models moving every week.',
+    work: '5–10 projects a month', requests: 170, images: '100 photoreal images', featured: true },
+  { id: 'practice', name: 'Professional', price: 15000, was: 30000, blurb: 'Heavy use: many projects on the boards at once, worked on every day.',
+    work: '8–20 projects a month', requests: 260, images: 'Unlimited photoreal images' },
 ];
 const TOPUPS = [
   { id: 'topup_small', name: 'Small top-up', price: 1000, blurb: 'When a month runs a little short.', work: 'About 15 more requests' },
-  { id: 'topup_medium', name: 'Medium top-up', price: 5000, blurb: 'For a deadline that needs extra work.', work: 'About two more office projects' },
-  { id: 'topup_large', name: 'Large top-up', price: 10000, blurb: 'For a project sprint on top of your plan.', work: 'About five more office projects' },
+  { id: 'topup_medium', name: 'Medium top-up', price: 5000, blurb: 'For a deadline that needs extra work.', work: 'About two more projects' },
+  { id: 'topup_large', name: 'Large top-up', price: 10000, blurb: 'For a project sprint on top of your plan.', work: 'About five more projects' },
 ];
-/* What "an office project" means on the plans. */
+/* What "a project" means on the plans. */
 const PROJECT = [
   { title: 'Floor plans drafted', note: 'Two floors, from a one-line brief' },
   { title: 'BIM model built', note: 'Every storey, with interiors and services' },
@@ -34,7 +34,7 @@ const PROJECT = [
   { title: 'A few renders', note: 'To review and present the design' },
 ];
 const FAQ = [
-  { q: 'How much work is in a plan?', a: 'A typical office project end to end, as described above, uses about a Starter month. Small changes and questions use far less than a full drafting or modelling run, so the figures on each plan are a guide, not a limit on the number of projects.' },
+  { q: 'How much work is in a plan?', a: 'A typical project end to end, as described above, uses about a Starter month. Small changes and questions use far less than a full drafting or modelling run, so the figures on each plan are a guide, not a limit on the number of projects.' },
   { q: 'What does the monthly allowance pay for?', a: 'Every agent turn (editing a drawing, building or changing a model, drafting a plan) calls an AI model. Your plan’s monthly allowance covers that. Photoreal images are counted separately, as listed on each plan.' },
   { q: 'What happens when I use up a month’s allowance?', a: 'Agents stop starting new work until your plan renews, or until you add a top-up. Everything you have made stays in your projects: you can open, review, download and export it.' },
   { q: 'How long does beta pricing last?', a: 'While Cipherra is in beta. Subscribers are told before any change to their plan’s price.' },
@@ -113,7 +113,8 @@ function PlanCard({ p }: { p: Plan }) {
       <ul className="mt-6 mb-7 grid gap-3 list-none">
         <Check><strong className="font-semibold">{p.work}</strong>, or around {p.requests} requests to the agents</Check>
         <Check>{p.images}</Check>
-        <Check>Every agent: drawings, BIM models, plans</Check>
+        <Check>CAD drafting and floor plans</Check>
+        <Check>BIM models</Check>
       </ul>
       <a href={`${STUDIO}/?buy=${p.id}`}
         className="mt-auto inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold text-sm transition-all hover:-translate-y-0.5"
@@ -184,12 +185,12 @@ export default function Pricing() {
         </div>
       </section>
 
-      {/* What an office project means */}
+      {/* What a project means */}
       <section className="pb-16 md:pb-20 relative z-10">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <FadeUp>
             <div className="rounded-2xl p-6 md:p-8" style={card}>
-              <Eyebrow>What “an office project” means</Eyebrow>
+              <Eyebrow>What “a project” means</Eyebrow>
               <p className="font-bold" style={{ color: TEXT, fontSize: '1.25rem' }}>One project, end to end, in the studio</p>
               <ol className="grid grid-cols-2 md:grid-cols-4 gap-6 list-none mt-6">
                 {PROJECT.map((s, i) => (
